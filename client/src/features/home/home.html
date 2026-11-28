@@ -8,14 +8,16 @@
                 <h1 class="text-5xl font-bold">Find Your Match</h1>
                 <p class="py-6 text-lg">Welcome to our dating app! Connect with like-minded individuals and discover meaningful relationships. Sign up now to start your journey towards love and companionship.</p>
                 <div class="flex items-center gap-3">
-                    <a (click)="showRegister()" class="btn btn-primary">Register</a>
+                    <button type="button" (click)="showRegister(true)" class="btn btn-primary">Register</button>
                     <a class="btn btn-secondary">Learn More</a>
                 </div>
             </div>
         </div>
     } @else {
-        <div class="text-2xl  text-center flex justify-center">
-            Register goes from here
+        <div class="w-full text-2xl  text-center flex justify-center">
+            <app-register class="w-full" 
+            [membersFromHome]="membersFromApp"
+            (cancelRegistered)="showRegister($event)"/>
         </div>
     }
 </div>

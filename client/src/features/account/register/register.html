@@ -1,0 +1,46 @@
+<div class="card base-bg-100 w-1/2 mx-auto flex flex-col p-6 rounded-lg shadow-lg">
+    <div class="card-title justify-center text-3xl text-primary">
+        Sign Up
+    </div>
+    <div class="card-body w-full">
+        <form #registerForm="ngForm" 
+            (ngSubmit)="register()" 
+            class="flex flex-col gap-4 w-full">
+
+            <input 
+                placeholder="email" 
+                class="input w-full" 
+                [(ngModel)]="creds.email" 
+                name="email"
+            />
+            <input
+                placeholder="display name" 
+                class="input w-full" 
+                [(ngModel)]="creds.displayName" 
+                name="displayName"
+            />
+            <input
+                type="password" 
+                placeholder="password" 
+                class="input w-full" 
+                [(ngModel)]="creds.password" 
+                name="password"
+            />
+            <select 
+                class="select w-full" 
+                
+            >
+                <option disabled selected>Pick a member</option>
+                @for(member of membersFromHome(); track $index) {
+                    <option [value]="member.displayName">
+                        {{ member.displayName }}
+                    </option>
+                }
+            </select>
+            <div class="flex items-center justify-end gap-3">
+                <button (click)="register()" class="btn">Register</button>
+                <button (click)="cancel()" class="btn btn-primary">Cancel</button>
+            </div>
+            </form>
+    </div>
+</div>
