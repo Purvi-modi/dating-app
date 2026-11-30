@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { signal } from '@angular/core';
-import { User } from '../../types/user';
+import { LoginCreds, RegisterCreds, User } from '../../types/user';
 import { tap } from 'rxjs/internal/operators/tap';
 
 @Injectable({
@@ -13,15 +13,29 @@ export class AccountService {
 
   baseUrl = "https://localhost:44357/api/";
 
-  login(creds: any){
+  login(creds: LoginCreds){
     return this.http.post<User>(this.baseUrl+"account/login",creds).pipe(
       tap((user: User) => {
         if(user){
-          this.currentUser.set(user);
-          localStorage.setItem('user', JSON.stringify(user));
+          this.setCurrentUser(user)
         }
       }
     ))
+  }
+
+  register(creds: RegisterCreds){
+    return this.http.post<User>(this.baseUrl+"account/register",creds).pipe(
+      tap((user: User) =>{
+        if(user){
+          this.setCurrentUser(user);
+        }
+      }
+    ))
+  }
+
+  setCurrentUser(user: User){
+    this.currentUser.set(user);
+    localStorage.setItem('user', JSON.stringify(user));
   }
 
   logout(){

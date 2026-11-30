@@ -26,19 +26,8 @@
                 [(ngModel)]="creds.password" 
                 name="password"
             />
-            <select 
-                class="select w-full" 
-                
-            >
-                <option disabled selected>Pick a member</option>
-                @for(member of membersFromHome(); track $index) {
-                    <option [value]="member.displayName">
-                        {{ member.displayName }}
-                    </option>
-                }
-            </select>
             <div class="flex items-center justify-end gap-3">
-                <button (click)="register()" class="btn">Register</button>
+                <button type="submit" class="btn">Register</button>
                 <button (click)="cancel()" class="btn btn-primary">Cancel</button>
             </div>
             </form>
