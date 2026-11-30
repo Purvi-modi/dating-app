@@ -1,22 +1,25 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AccountService } from '../../core/services/account-service';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
   selector: 'app-nav',
-  imports: [FormsModule],
+  imports: [FormsModule, RouterLink, RouterLinkActive],
   templateUrl: './nav.html',
   styleUrl: './nav.css',
 })
 export class Nav {
     protected account = inject(AccountService)
     protected creds = { email: '', password: '' };
+    private router = inject(Router)
 
     login(){
       this.account.login(this.creds).subscribe({
         next: result => {
           console.log(result);
           this.creds = { email: '', password: '' };
+          this.router.navigateByUrl("/members")
         },
         error: error => alert(error.message)
       })
@@ -24,5 +27,6 @@ export class Nav {
 
     logout(){
       this.account.logout();
+      this.router.navigateByUrl("/")
     }
 }
