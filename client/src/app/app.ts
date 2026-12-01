@@ -1,8 +1,5 @@
-import { HttpClient } from '@angular/common/http';
-import { Component, inject, OnInit, signal } from '@angular/core';
-import { lastValueFrom } from 'rxjs/internal/lastValueFrom';
+import { Component, inject } from '@angular/core';
 import { Nav } from '../layout/nav/nav';
-import { AccountService } from '../core/services/account-service';
 import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
@@ -11,34 +8,7 @@ import { Router, RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App implements OnInit {
-  private http = inject(HttpClient);
+export class App {
   protected router = inject(Router)
-  protected readonly title = signal('Dating App');
-  protected members = signal<any>([]);
-  private accountService = inject(AccountService);
-
-  async ngOnInit() {
-    this.members.set(await this.getMembers());
-    this.setCurrentUser();
-  }
-
-  setCurrentUser() {
-    const userString = localStorage.getItem('user');
-    if(!userString) { // not logged in
-      return;
-    }
-    const user = JSON.parse(userString);
-    this.accountService.currentUser.set(user);
-  }
-
-  async getMembers() {
-    try {
-      return lastValueFrom(this.http.get('https://localhost:44357/api/members'));
-    } catch (error) {
-      console.error('Error fetching members:', error);
-      throw error;
-    } 
-  }
 
 }
