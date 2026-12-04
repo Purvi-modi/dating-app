@@ -2,7 +2,7 @@ import { HttpInterceptorFn } from '@angular/common/http';
 import { catchError } from 'rxjs/internal/operators/catchError';
 import { ToastService } from '../services/toast-service';
 import { inject } from '@angular/core/primitives/di';
-import { Router } from '@angular/router';
+import { NavigationExtras, Router } from '@angular/router';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
@@ -32,7 +32,8 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
             router.navigateByUrl('/not-found');
             break;
           case 500:
-            toast.error('Internal Server Error');
+            const navigationExtras: NavigationExtras = {state: {error: error.error}};
+            router.navigateByUrl('/server-error', navigationExtras);
             break;
           default:
             toast.error('An unexpected error occurred');
