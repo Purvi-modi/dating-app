@@ -1,5 +1,6 @@
 ﻿using API.Data;
 using API.Entities;
+using API.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -7,25 +8,30 @@ using Microsoft.EntityFrameworkCore;
 namespace API.Controllers
 {
     [Authorize]
-    public class MembersController(AppDbContext dbContext) : BaseApiController
+    public class MembersController(IMemberRepository memberRepository) : BaseApiController
     {
         [HttpGet]
         [AllowAnonymous]
-        public async Task<ActionResult<IReadOnlyList<AppUser>>> GetMembers()
+        public async Task<ActionResult<IReadOnlyList<Member>>> GetMembers()
         {
-            var members = await dbContext.Users.ToListAsync();
-            return members;
+            return Ok(await memberRepository.GetMembersAsync());
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<AppUser>> GetMember(string id)
+        public async Task<ActionResult<Member>> GetMember(string id)
         {
-            var member = await dbContext.Users.FindAsync(id);
+            var member = await memberRepository.GetMemberByIdAsync(id);
             if (member == null)
             {
                 return NotFound();
             }
             return member;
+        }
+
+        [HttpGet("{id}/photos")]
+        public async  Task<ActionResult<IReadOnlyList<Photo>>> GetPhotosForMember(string id)
+        {
+            return Ok( await memberRepository.GetPhotosForMemberAsync(id));
         }
 
     }
