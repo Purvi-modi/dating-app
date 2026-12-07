@@ -1,9 +1,9 @@
 import { AsyncPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { MemberService } from '../../core/services/member-service';
-import { Member } from '../../types/member';
+import { MemberService } from '../../../core/services/member-service';
+import { Member } from '../../../types/member';
 import { Observable } from 'rxjs/internal/Observable';
-import { MemberCard } from '../members/member-card/member-card';
+import { MemberCard } from '../member-card/member-card';
 
 @Component({
   selector: 'app-member-list',
