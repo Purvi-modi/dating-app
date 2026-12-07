@@ -1,11 +1,22 @@
-import { Component } from '@angular/core';
+import { AsyncPipe } from '@angular/common';
+import { Component, inject } from '@angular/core';
+import { MemberService } from '../../core/services/member-service';
+import { Member } from '../../types/member';
+import { Observable } from 'rxjs/internal/Observable';
+import { MemberCard } from '../members/member-card/member-card';
 
 @Component({
   selector: 'app-member-list',
-  imports: [],
+  imports: [AsyncPipe,MemberCard],
   templateUrl: './member-list.html',
   styleUrl: './member-list.css',
 })
 export class MemberList {
+  private memberService = inject(MemberService)
+  protected members$: Observable<Member[]>;
+
+  constructor() {
+    this.members$ = this.memberService.getMembers();
+  }
 
 }
