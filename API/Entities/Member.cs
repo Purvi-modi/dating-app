@@ -5,7 +5,7 @@ namespace API.Entities
 {
     public class Member
     {
-        public string Id = null!;
+        public string Id { get; set; } = null!;
         public DateTime DateOfBirth { get; set; }
         public string? ImageUrl { get; set; }
         public required string DisplayName { get; set; }

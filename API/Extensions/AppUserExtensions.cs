@@ -13,6 +13,7 @@ namespace API.Extensions
                 Id = appUser.Id,
                 DisplayName = appUser.DisplayName,
                 Email = appUser.Email,
+                ImageUrl = appUser.ImageUrl,
                 Token = tokenService.CreateToken(appUser),
             };
         }
