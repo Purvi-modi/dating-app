@@ -10,6 +10,7 @@ import { NotFound } from '../shared/errors/not-found/not-found';
 import { ServerError } from '../shared/errors/server-error/server-error';
 import { MemberPhotos } from '../features/members/member-photos/member-photos';
 import { MemberProfile } from '../features/members/member-profile/member-profile';
+import { memberResolver } from '../features/members/member-resolver';
 
 export const routes: Routes = [
 
@@ -21,6 +22,8 @@ export const routes: Routes = [
         children: [
             {path:'members', component: MemberList, canActivate: [authGuard]},
             {path: 'members/:id', 
+                resolve: {member: memberResolver},
+                runGuardsAndResolvers: 'always',
                 component: MemberDetailed,
                 children: [
                     {path: '', redirectTo: 'profile', pathMatch: 'full'},
