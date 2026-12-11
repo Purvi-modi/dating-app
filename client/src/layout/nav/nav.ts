@@ -27,6 +27,11 @@ export class Nav {
       this.selectedTheme.set(theme);
       localStorage.setItem('theme', theme);
       document.documentElement.setAttribute('data-theme', theme);
+      //close dropdown
+      const elem = document.activeElement as HTMLElement;
+      if (elem ) {
+        elem.blur();
+      }
     }
 
     login(){
