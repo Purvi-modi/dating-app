@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { AccountService } from '../../core/services/account-service';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ToastService } from '../../core/services/toast-service';
+import { themes } from './theme';
 
 @Component({
   selector: 'app-nav',
@@ -15,6 +16,18 @@ export class Nav {
     protected creds = { email: '', password: '' };
     private router = inject(Router)
     private toast = inject(ToastService)
+    protected selectedTheme = signal<string>(localStorage.getItem('theme') || 'light');
+    protected themes = themes;
+
+    ngOnInit(){
+      document.documentElement.setAttribute('data-theme', this.selectedTheme());  
+    }
+
+    handleSelectTheme(theme: string){
+      this.selectedTheme.set(theme);
+      localStorage.setItem('theme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+    }
 
     login(){
       this.account.login(this.creds).subscribe({
