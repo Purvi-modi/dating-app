@@ -1,5 +1,8 @@
-﻿using API.Data;
+﻿using System.Security.Claims;
+using API.Data;
+using API.DTOs;
 using API.Entities;
+using API.Extensions;
 using API.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -29,10 +32,41 @@ namespace API.Controllers
         }
 
         [HttpGet("{id}/photos")]
-        public async  Task<ActionResult<IReadOnlyList<Photo>>> GetPhotosForMember(string id)
+        public async Task<ActionResult<IReadOnlyList<Photo>>> GetPhotosForMember(string id)
         {
-            return Ok( await memberRepository.GetPhotosForMemberAsync(id));
+            return Ok(await memberRepository.GetPhotosForMemberAsync(id));
         }
 
+        [HttpPut]
+        public async Task<ActionResult> UpdateMember(MemberUpdateDTO memberUpdateDTO)
+        {
+            var memberId = User.GetMemberId();
+
+            var member = await memberRepository.GetMemberForUpdate(memberId);
+            if (member == null)
+            {
+                return BadRequest("Could not find member");
+            }
+
+            member.Description = memberUpdateDTO.Description ?? member.Description;
+            member.DisplayName = memberUpdateDTO.DisplayName ?? member.DisplayName;
+            member.City = memberUpdateDTO.City ?? member.City;
+            member.Country = memberUpdateDTO.Country ?? member.Country;
+
+            member.user.DisplayName = memberUpdateDTO.DisplayName ?? member.user.DisplayName;
+
+            //optional onld add to allow member update with no changes
+            //memberRepository.Update(member);
+
+            if (await memberRepository.SaveAllAsync())
+            {
+                return NoContent();
+            }
+
+            return BadRequest("Failed to update member");
+
+        }
     }
+
+
 }
