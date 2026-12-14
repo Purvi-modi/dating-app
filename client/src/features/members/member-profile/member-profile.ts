@@ -5,6 +5,7 @@ import { MemberService } from '../../../core/services/member-service';
 import { ActivatedRoute } from '@angular/router';
 import { Member, EditableMember } from '../../../types/member';
 import { DatePipe } from '@angular/common';
+import { AccountService } from '../../../core/services/account-service';
 
 @Component({
   selector: 'app-member-profile',
@@ -20,9 +21,9 @@ export class MemberProfile implements OnInit, OnDestroy{
       $event.preventDefault();
     }
   }
-  private route = inject(ActivatedRoute)
-  protected member = signal<Member | undefined>(undefined)
+
   private toast = inject(ToastService)
+  private accountService = inject(AccountService)
   protected memberService = inject(MemberService)
   protected editableMember: EditableMember = {
     displayName: '',
@@ -32,25 +33,35 @@ export class MemberProfile implements OnInit, OnDestroy{
   }
 
   ngOnInit(){
-    this.route.parent?.data.subscribe({
-      next: (data) => {
-        this.member.set(data['member']);
-      }
-    });
+
     this.editableMember = {
-      displayName: this.member()?.displayName ?? '',
-      description: this.member()?.description ?? '',
-      city: this.member()?.city ?? '',
-      country: this.member()?.country ?? ''
+      displayName: this.memberService.member()?.displayName ?? '',
+      description: this.memberService.member()?.description ?? '',
+      city: this.memberService.member()?.city ?? '',
+      country: this.memberService.member()?.country ?? ''
     }
   }
 
   updateProfile() {
-    if(!this.member()) return;
-    const updatedMember = {...this.member(), ...this.editableMember}
-    console.log(updatedMember)
-    this.toast.success('Profile updated successfully');
-    this.memberService.editMode.set(false);
+    if(!this.memberService.member()) return;
+    const updatedMember = {...this.memberService.member(), ...this.editableMember}
+    this.memberService.updateMember(updatedMember).subscribe({
+      next: () => {
+        const currentUser = this.accountService.currentUser();
+        if(currentUser && currentUser.displayName != updatedMember.displayName) {
+          currentUser.displayName = updatedMember.displayName;
+          this.accountService.setCurrentUser(currentUser);
+        }
+        this.toast.success('Profile updated successfully');
+        this.memberService.editMode.set(false);
+        this.memberService.member.set(updatedMember as Member);
+        this.editForm?.reset(updatedMember);
+      },
+      error: (err) => {
+        this.toast.error('Failed to update profile');
+        console.error(err);
+      }
+    })
   }
 
   ngOnDestroy() {
