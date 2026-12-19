@@ -101,6 +101,59 @@ namespace API.Controllers
             return BadRequest("Problem adding photo");
 
         }
+
+        [HttpPut("set-main-photo/{photoId}")]
+        public async Task<ActionResult> SetMainPhoto(int photoId)
+        {
+            var member = await memberRepository.GetMemberForUpdate(User.GetMemberId());
+            if (member == null)
+            {
+                return BadRequest("Could not find member");
+            }
+            var photo = member.Photos.SingleOrDefault(p => p.Id == photoId);
+
+            if (photo?.Url == member.ImageUrl || photo == null)
+            {
+                return BadRequest("Cannot set this as main image");
+            }
+
+            member.ImageUrl = photo.Url;
+            member.user.ImageUrl = photo.Url;
+            if (await memberRepository.SaveAllAsync())
+            {
+                return NoContent();
+            }
+            return BadRequest("Failed to set main photo");
+        }
+
+        [HttpDelete("delete-photo/{photoId}")]
+        public async Task<ActionResult> DeletePhoto(int photoId)
+        {
+            var member = await memberRepository.GetMemberForUpdate(User.GetMemberId());
+            if (member == null)
+            {
+                return BadRequest("Could not find member");
+            }
+            var photo = member.Photos.SingleOrDefault(p => p.Id == photoId);
+            if (photo == null || photo.Url == member.ImageUrl)
+            {
+                return BadRequest("This photo cannot be deleted");
+            }
+            if (photo.PublicId != null)
+            {
+                var result = await photoService.DeletePhotoAsync(photo.PublicId);
+                if (result.Error != null)
+                {
+                    return BadRequest(result.Error.Message);
+                }
+            }
+            member.Photos.Remove(photo);
+            if (await memberRepository.SaveAllAsync())
+            {
+                return NoContent();
+            }
+            return BadRequest("Failed to delete photo");
+        }
     }
 
 }
