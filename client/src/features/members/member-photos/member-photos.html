@@ -6,10 +6,19 @@
                     <div class="relative">
 
                         <img src="{{photo.url}}" alt="photo of member" class="w-full rounded-lg">
-                        <app-star-button (clickEvent)="setMainPhoto(photo)"
-                            [disabled]="photo.url === memberService.member()?.imageUrl"
-                            [selected]="photo.url === memberService.member()?.imageUrl">
-                        </app-star-button>
+                        @if(accountService.currentUser()?.id === memberService.member()?.id){
+                            <app-star-button (clickEvent)="setMainPhoto(photo)"
+                                [disabled]="photo.url === memberService.member()?.imageUrl"
+                                [selected]="photo.url === memberService.member()?.imageUrl"
+                                class="absolute top-1 right-1"    
+                            >
+                            </app-star-button>
+                            <app-delete-button (clickEvent)="deletePhoto(photo.id)" 
+                                [disabled]="photo.url === memberService.member()?.imageUrl"
+                                class="absolute top-1 left-1"
+                            >
+                            </app-delete-button>
+                        } 
                     </div>
                     
                 }

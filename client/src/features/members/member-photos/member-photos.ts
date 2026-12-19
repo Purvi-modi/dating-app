@@ -8,10 +8,11 @@ import { ImageUpload } from '../../../shared/image-upload/image-upload';
 import { AccountService } from '../../../core/services/account-service';
 import { User } from '../../../types/user';
 import { StarButton } from '../../../shared/star-button/star-button';
+import { DeleteButton } from '../../../shared/delete-button/delete-button';
 
 @Component({
   selector: 'app-member-photos',
-  imports: [ImageUpload, StarButton],
+  imports: [ImageUpload, StarButton, DeleteButton],
   templateUrl: './member-photos.html',
   styleUrls: ['./member-photos.css'],
 })
@@ -20,7 +21,7 @@ export class MemberPhotos implements OnInit {
   protected photos = signal<Photo[]>([]);
   private route = inject(ActivatedRoute)
   protected memberService = inject(MemberService);
-  private accountService = inject(AccountService);
+  protected accountService = inject(AccountService);
   protected loading =signal(false);
 
   
@@ -60,6 +61,14 @@ export class MemberPhotos implements OnInit {
               ...member,
               imageUrl: photo.url
           }) as Member);
+      }
+    });
+  }
+
+  deletePhoto(photoId: number) {
+    this.memberService.deletePhoto(photoId).subscribe({
+      next: () => {
+        this.photos.update(photos => photos.filter(p => p.id !== photoId));
       }
     });
   }
