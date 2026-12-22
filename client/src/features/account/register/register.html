@@ -7,47 +7,11 @@
             (ngSubmit)="register()" 
             class="flex flex-col gap-4 w-full">
 
-            <label class="floating-label">
-                <span>Email</span>
-                <input 
-                    class="input w-full" 
-                    formControlName="email"
-                    placeholder="Email"
-                >
-            </label>
-            <label class="floating-label">
-                <span>Display Name</span>
-                <input 
-                    class="input w-full" 
-                    [class.input-error]="registerForm.controls['displayName'].invalid &&
-                     registerForm.controls['displayName'].touched"
-                    formControlName="displayName"
-                    placeholder="Display Name"
-                >
-                
-            </label>
-            @if(registerForm.controls['displayName'].invalid && registerForm.controls['displayName'].touched){
-                    <div class="validation-hint text-error text-left text-xs -mt-3">Display Name is required.</div>
-                }
+            <app-text-input label="Email" formControlName="email"></app-text-input>
+            <app-text-input label="Display Name" formControlName="displayName"></app-text-input>
 
-            <label class="floating-label">
-                <span>Password</span>
-                <input 
-                    type="password"
-                    class="input w-full" 
-                    formControlName="password"
-                    placeholder="Password"
-                >
-            </label>
-            <label class="floating-label">
-                <span>Confirm Password</span>
-                <input 
-                    type="password"
-                    class="input w-full" 
-                    formControlName="confirmPassword"
-                    placeholder="Confirm Password"
-                >
-            </label>
+            <app-text-input label="Password" type="password" formControlName="password"></app-text-input>
+            <app-text-input label="Confirm Password" type="password" formControlName="confirmPassword"></app-text-input>
             <div class="flex items-center justify-end gap-3">
                 <button 
                     type="submit" 
