@@ -6,7 +6,7 @@
         public required string Id { get; set; }
 
         public required string Email { get; set; }
-        public DateTime DateOfBirth { get; set; }
+        public DateOnly DateOfBirth { get; set; }
         public string? ImageUrl { get; set; }
         public required string DisplayName { get; set; }
         public DateTime Created { get; set; }

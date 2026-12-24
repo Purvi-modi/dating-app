@@ -13,8 +13,20 @@ namespace API.DTOs
         public string Email { get; set; } = "";
 
         [Required]
-        [StringLength(20, MinimumLength = 6)]
+        [MinLength(4)]
         public string Password { get; set; } = "";
+
+        [Required]
+        public string Gender { get; set; } = String.Empty;
+
+        [Required]
+        public DateOnly DateOfBirth { get; set; }
+
+        [Required]
+        public string City { get; set; } = String.Empty;
+
+        [Required]
+        public string Country { get; set; } = String.Empty;
 
     }
 }
